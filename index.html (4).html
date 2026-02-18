@@ -1,0 +1,1042 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AdNity - Agence Web La Réunion 974</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@700;800&display=swap" rel="stylesheet">
+    
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #8B5CF6;
+            --primary-light: #A78BFA;
+            --accent: #14B8A6;
+            --adnity-purple: #C653FF;
+            
+            --bg: #0A0A0F;
+            --bg-card: #1A1A27;
+            --bg-elevated: #14141F;
+            
+            --text: #FFFFFF;
+            --text-dim: #B4B4C8;
+            --text-muted: #8585A0;
+            
+            --border: #2A2A3E;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            line-height: 1.6;
+        }
+
+        /* NAV */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            padding: 1.5rem 5%;
+            background: rgba(10, 10, 15, 0.95);
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid var(--border);
+            z-index: 1000;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo-box {
+            display: inline-block;
+            background: var(--adnity-purple);
+            padding: 0.4rem 1.2rem;
+            border-radius: 6px;
+        }
+
+        .logo-inner {
+            background: #000;
+            border: 2px solid #FFF;
+            border-radius: 4px;
+            padding: 0.3rem 1rem;
+        }
+
+        .logo-text {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 1.3rem;
+            font-weight: 900;
+            font-style: italic;
+            color: #FFF;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: var(--text-dim);
+            text-decoration: none;
+            font-weight: 600;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: var(--primary-light);
+        }
+
+        .btn-nav {
+            padding: 0.7rem 1.5rem;
+            background: var(--primary);
+            color: var(--text);
+            text-decoration: none;
+            border-radius: 8px;
+            font-weight: 600;
+            transition: all 0.3s;
+        }
+
+        .btn-nav:hover {
+            background: var(--primary-light);
+            transform: translateY(-2px);
+        }
+
+        /* HERO */
+        .hero {
+            min-height: 100vh;
+            padding: 8rem 5% 4rem;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+        }
+
+        .hero h1 {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: clamp(2.5rem, 6vw, 4.5rem);
+            font-weight: 800;
+            line-height: 1.1;
+            margin-bottom: 1.5rem;
+        }
+
+        .gradient-text {
+            background: linear-gradient(135deg, var(--primary-light), var(--accent));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            color: var(--text-dim);
+            margin-bottom: 2rem;
+            line-height: 1.7;
+        }
+
+        .hero-features {
+            display: flex;
+            gap: 2rem;
+            margin-bottom: 2rem;
+            flex-wrap: wrap;
+        }
+
+        .feature-item {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            color: var(--text-dim);
+        }
+
+        .feature-icon {
+            width: 24px;
+            height: 24px;
+            background: linear-gradient(135deg, var(--primary), var(--accent));
+            border-radius: 6px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.7rem;
+        }
+
+        .cta-btns {
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            padding: 1rem 2rem;
+            border-radius: 10px;
+            font-weight: 600;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            transition: all 0.3s;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--primary), #7C3AED);
+            color: var(--text);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-3px);
+        }
+
+        .btn-secondary {
+            background: var(--bg-card);
+            color: var(--text);
+            border: 2px solid var(--border);
+        }
+
+        .btn-secondary:hover {
+            border-color: var(--primary);
+        }
+
+        .hero-visual {
+            width: 100%;
+            aspect-ratio: 4/5;
+            max-width: 400px;
+            background: linear-gradient(135deg, var(--primary), var(--accent));
+            border-radius: 20px;
+            padding: 3rem;
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-end;
+        }
+
+        .hero-stat {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 4rem;
+            font-weight: 800;
+            line-height: 1;
+        }
+
+        /* SOCIAL PROOF */
+        .social-proof {
+            padding: 3rem 5%;
+            text-align: center;
+            border-top: 1px solid var(--border);
+            border-bottom: 1px solid var(--border);
+        }
+
+        .social-proof h3 {
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            color: var(--text-muted);
+            margin-bottom: 2rem;
+        }
+
+        .logos {
+            display: flex;
+            justify-content: center;
+            gap: 3rem;
+            flex-wrap: wrap;
+            opacity: 0.3;
+        }
+
+        .logos div {
+            font-size: 2.5rem;
+        }
+
+        /* SERVICES */
+        .services {
+            padding: 6rem 5%;
+            background: var(--bg-elevated);
+        }
+
+        .section-header {
+            max-width: 700px;
+            margin: 0 auto 4rem;
+            text-align: center;
+        }
+
+        .section-tag {
+            font-size: 0.9rem;
+            font-weight: 700;
+            color: var(--primary-light);
+            text-transform: uppercase;
+            letter-spacing: 0.15em;
+            margin-bottom: 1rem;
+        }
+
+        .section-title {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: clamp(2rem, 5vw, 3.5rem);
+            font-weight: 800;
+            margin-bottom: 1rem;
+        }
+
+        .section-subtitle {
+            font-size: 1.1rem;
+            color: var(--text-dim);
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .service-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 2.5rem;
+            transition: all 0.3s;
+        }
+
+        .service-card:hover {
+            transform: translateY(-5px);
+            border-color: var(--primary);
+        }
+
+        .service-icon {
+            width: 50px;
+            height: 50px;
+            background: linear-gradient(135deg, var(--primary-light), var(--primary));
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .service-card h3 {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 1.4rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .service-card p {
+            color: var(--text-dim);
+            margin-bottom: 1rem;
+        }
+
+        .service-features {
+            list-style: none;
+        }
+
+        .service-features li {
+            padding: 0.3rem 0;
+            color: var(--text-dim);
+            font-size: 0.9rem;
+        }
+
+        .service-features li::before {
+            content: '✓';
+            color: var(--primary);
+            font-weight: 700;
+            margin-right: 0.5rem;
+        }
+
+        /* STATS */
+        .stats {
+            padding: 5rem 5%;
+            background: var(--bg-card);
+            text-align: center;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 3rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .stat-number {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 3.5rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, var(--primary-light), var(--accent));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .stat-label {
+            color: var(--text-muted);
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+        }
+
+        /* CTA */
+        .cta {
+            padding: 6rem 5%;
+            background: linear-gradient(135deg, var(--primary), #7C3AED);
+            text-align: center;
+        }
+
+        .cta h2 {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: clamp(2rem, 5vw, 3.5rem);
+            font-weight: 800;
+            margin-bottom: 1rem;
+        }
+
+        .cta p {
+            font-size: 1.2rem;
+            margin-bottom: 2rem;
+            opacity: 0.95;
+        }
+
+        .btn-white {
+            background: var(--text);
+            color: var(--primary);
+        }
+
+        .btn-white:hover {
+            transform: translateY(-3px);
+        }
+
+        /* FOOTER */
+        footer {
+            padding: 5rem 5% 3rem;
+            background: var(--bg);
+            border-top: 1px solid var(--border);
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr 1fr;
+            gap: 3rem;
+            max-width: 1400px;
+            margin: 0 auto 3rem;
+        }
+
+        .footer-brand p {
+            color: var(--text-dim);
+            margin: 1rem 0 1.5rem;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 1rem;
+        }
+
+        .social-links a {
+            width: 40px;
+            height: 40px;
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--text-dim);
+            text-decoration: none;
+            transition: all 0.3s;
+        }
+
+        .social-links a:hover {
+            background: var(--primary);
+            border-color: var(--primary);
+            color: var(--text);
+        }
+
+        .footer-section h4 {
+            margin-bottom: 1rem;
+            font-weight: 700;
+        }
+
+        .footer-section ul {
+            list-style: none;
+        }
+
+        .footer-section ul li {
+            margin-bottom: 0.7rem;
+        }
+
+        .footer-section ul li a {
+            color: var(--text-dim);
+            text-decoration: none;
+            transition: color 0.3s;
+            cursor: pointer;
+        }
+
+        .footer-section ul li a:hover {
+            color: var(--primary-light);
+        }
+
+        .footer-bottom {
+            padding-top: 2rem;
+            border-top: 1px solid var(--border);
+            text-align: center;
+            color: var(--text-muted);
+            font-size: 0.9rem;
+        }
+
+        .footer-bottom-links {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            margin-top: 1rem;
+        }
+
+        .footer-bottom-links a {
+            color: var(--text-muted);
+            text-decoration: none;
+            cursor: pointer;
+        }
+
+        .footer-bottom-links a:hover {
+            color: var(--primary-light);
+        }
+
+        /* MODAL */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.9);
+            z-index: 2000;
+            overflow-y: auto;
+        }
+
+        .modal.active {
+            display: flex;
+            align-items: flex-start;
+            justify-content: center;
+            padding: 2rem 1rem;
+        }
+
+        .modal-content {
+            background: var(--bg-elevated);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            max-width: 800px;
+            width: 100%;
+            padding: 3rem;
+            margin: 2rem auto;
+            position: relative;
+        }
+
+        .modal-close {
+            position: absolute;
+            top: 2rem;
+            right: 2rem;
+            width: 40px;
+            height: 40px;
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            color: var(--text);
+            font-size: 1.5rem;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s;
+        }
+
+        .modal-close:hover {
+            background: var(--primary);
+            transform: rotate(90deg);
+        }
+
+        .modal-content h1 {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            background: linear-gradient(135deg, var(--primary-light), var(--accent));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .modal-content h2 {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 1.8rem;
+            margin: 2rem 0 1rem;
+            padding-top: 2rem;
+            border-top: 1px solid var(--border);
+        }
+
+        .modal-content h2:first-of-type {
+            border-top: none;
+            padding-top: 0;
+        }
+
+        .modal-content h3 {
+            color: var(--primary-light);
+            font-size: 1.2rem;
+            margin: 1.5rem 0 1rem;
+        }
+
+        .modal-content p {
+            color: var(--text-dim);
+            margin-bottom: 1rem;
+            line-height: 1.7;
+        }
+
+        .modal-content ul {
+            color: var(--text-dim);
+            margin: 1rem 0 1rem 2rem;
+        }
+
+        .modal-content li {
+            margin-bottom: 0.5rem;
+        }
+
+        .modal-content a {
+            color: var(--primary-light);
+            text-decoration: none;
+        }
+
+        .modal-content a:hover {
+            color: var(--primary);
+        }
+
+        .highlight {
+            background: var(--bg-card);
+            border-left: 4px solid var(--primary);
+            padding: 1.5rem;
+            margin: 1.5rem 0;
+            border-radius: 8px;
+        }
+
+        /* RESPONSIVE */
+        @media (max-width: 1024px) {
+            .hero {
+                grid-template-columns: 1fr;
+            }
+
+            .hero-visual {
+                display: none;
+            }
+
+            .footer-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+
+        @media (max-width: 768px) {
+            nav {
+                padding: 1rem 5%;
+            }
+
+            .nav-links {
+                display: none;
+            }
+
+            .hero {
+                padding: 6rem 5% 3rem;
+            }
+
+            .services-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .stats-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+
+            .footer-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .modal-content {
+                padding: 2rem 1.5rem;
+            }
+
+            .modal-close {
+                top: 1rem;
+                right: 1rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .stats-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .cta-btns {
+                flex-direction: column;
+            }
+
+            .btn {
+                width: 100%;
+                justify-content: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <nav>
+        <div class="logo-box">
+            <div class="logo-inner">
+                <div class="logo-text">AdNity</div>
+            </div>
+        </div>
+        <ul class="nav-links">
+            <li><a href="#services">Services</a></li>
+            <li><a href="#stats">Résultats</a></li>
+            <li><a href="#contact">Contact</a></li>
+        </ul>
+        <a href="/cdn-cgi/l/email-protection#d6b5b9b8a2b7b5a296b7b2b8bfa2aff8b0a4e9a5a3b4bcb3b5a2eb92b3bbb7b8b2b3f3e4e6b2b3f3e4e6b2b3a0bfa5" class="btn-nav">Devis Gratuit</a>
+    </nav>
+
+    <section class="hero">
+        <div>
+            <h1>
+                Transformez Votre<br>
+                <span class="gradient-text">Vision Digitale</span><br>
+                en Réalité
+            </h1>
+            <p>Agence digitale premium à La Réunion, spécialisée dans la création de sites web performants, le branding stratégique et la production audiovisuelle de haute qualité.</p>
+            
+            <div class="hero-features">
+                <div class="feature-item">
+                    <div class="feature-icon">✓</div>
+                    <span>Réponse sous 24h</span>
+                </div>
+                <div class="feature-item">
+                    <div class="feature-icon">✓</div>
+                    <span>Expertise reconnue</span>
+                </div>
+                <div class="feature-item">
+                    <div class="feature-icon">✓</div>
+                    <span>100% satisfaction</span>
+                </div>
+            </div>
+
+            <div class="cta-btns">
+                <a href="/cdn-cgi/l/email-protection#fa9995948e9b998eba9b9e94938e83d49c88c5898f98909f998ec7be9f979b949e9fdfc8ca9e9fdfc8ca9e9f8c9389dc98959e83c7b8959490958f88d6dfcabbdfcabbb09fdfc8ca89958f929b938e9fdfc8ca95988e9f949388dfc8ca8f94dfc8ca9e9f8c9389dfc8ca8a958f88dfc8cac0dfcabbdfcabbb995889e939b969f979f948e" class="btn btn-primary">
+                    Demander un Devis →
+                </a>
+                <a href="/cdn-cgi/l/email-protection#593a36372d383a2d19383d37302d20773f2b" class="btn btn-secondary">
+                    ✉️ <span class="__cf_email__" data-cfemail="3754585943565443775653595e434e195145">[email&#160;protected]</span>
+                </a>
+            </div>
+        </div>
+        
+        <div class="hero-visual">
+            <div class="hero-stat">50+</div>
+            <div>Projets Réussis</div>
+        </div>
+    </section>
+
+    <section class="social-proof">
+        <h3>Partenaire de Confiance des Entreprises Réunionnaises</h3>
+        <div class="logos">
+            <div>🏢</div>
+            <div>🏪</div>
+            <div>🏭</div>
+            <div>🏛️</div>
+            <div>🏥</div>
+        </div>
+    </section>
+
+    <section id="services" class="services">
+        <div class="section-header">
+            <div class="section-tag">Nos Expertises</div>
+            <h2 class="section-title">Solutions Digitales Sur Mesure</h2>
+            <p class="section-subtitle">Accompagnement stratégique et réalisation d'excellence pour propulser votre présence digitale</p>
+        </div>
+        
+        <div class="services-grid">
+            <div class="service-card">
+                <div class="service-icon">🌐</div>
+                <h3>Création de Sites Web</h3>
+                <p>Plateformes digitales performantes et optimisées</p>
+                <ul class="service-features">
+                    <li>Sites vitrine premium</li>
+                    <li>E-commerce sur mesure</li>
+                    <li>SEO avancé</li>
+                    <li>Design responsive</li>
+                </ul>
+            </div>
+
+            <div class="service-card">
+                <div class="service-icon">✨</div>
+                <h3>Personal Branding</h3>
+                <p>Construction d'une marque personnelle forte</p>
+                <ul class="service-features">
+                    <li>Stratégie de marque</li>
+                    <li>Identité visuelle</li>
+                    <li>Positionnement</li>
+                    <li>Réseaux sociaux</li>
+                </ul>
+            </div>
+
+            <div class="service-card">
+                <div class="service-icon">🎬</div>
+                <h3>Production Vidéo</h3>
+                <p>Contenus audiovisuels impactants</p>
+                <ul class="service-features">
+                    <li>Vidéos corporate</li>
+                    <li>Contenus sociaux</li>
+                    <li>Motion design</li>
+                    <li>Post-production</li>
+                </ul>
+            </div>
+
+            <div class="service-card">
+                <div class="service-icon">📸</div>
+                <h3>Photographie Pro</h3>
+                <p>Images professionnelles de qualité</p>
+                <ul class="service-features">
+                    <li>Shooting corporate</li>
+                    <li>Photos produits</li>
+                    <li>Événementiel</li>
+                    <li>Retouche avancée</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <section id="stats" class="stats">
+        <div class="stats-grid">
+            <div>
+                <div class="stat-number">50+</div>
+                <div class="stat-label">Projets</div>
+            </div>
+            <div>
+                <div class="stat-number">100%</div>
+                <div class="stat-label">Satisfaction</div>
+            </div>
+            <div>
+                <div class="stat-number">24h</div>
+                <div class="stat-label">Réponse</div>
+            </div>
+            <div>
+                <div class="stat-number">5+</div>
+                <div class="stat-label">Ans Expertise</div>
+            </div>
+        </div>
+    </section>
+
+    <section id="contact" class="cta">
+        <h2>Prêt à Propulser Votre Projet ?</h2>
+        <p>Discutons de vos objectifs et créons ensemble votre succès digital</p>
+        <a href="/cdn-cgi/l/email-protection#5e3d31302a3f3d2a1e3f3a30372a2770382c612d2b3c343b3d2a631a3b333f303a3b7b6c6e3a3b7b6c6e3a3b28372d" class="btn btn-white">
+            Demander un Devis →
+        </a>
+    </section>
+
+    <footer>
+        <div class="footer-grid">
+            <div class="footer-brand">
+                <div class="logo-box">
+                    <div class="logo-inner">
+                        <div class="logo-text">AdNity</div>
+                    </div>
+                </div>
+                <p>Agence digitale premium à La Réunion. Partenaire stratégique des entreprises ambitieuses.</p>
+                <div class="social-links">
+                    <a href="https://www.linkedin.com/company/adnity-fr/" target="_blank" rel="noopener noreferrer">in</a>
+                    <a href="https://www.instagram.com/adn.ity?igsh=OHRxOGdkZDduMThz&utm_source=qr" target="_blank" rel="noopener noreferrer">ig</a>
+                    <a href="https://www.facebook.com/share/16tqhif4Ba/?mibextid=wwXIfr" target="_blank" rel="noopener noreferrer">f</a>
+                </div>
+            </div>
+
+            <div class="footer-section">
+                <h4>Services</h4>
+                <ul>
+                    <li><a href="#services">Création Web</a></li>
+                    <li><a href="#services">Branding</a></li>
+                    <li><a href="#services">Vidéo</a></li>
+                    <li><a href="#services">Photo</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-section">
+                <h4>Entreprise</h4>
+                <ul>
+                    <li><a onclick="openModal('about')">À propos</a></li>
+                    <li><a href="#contact">Contact</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-section">
+                <h4>Légal</h4>
+                <ul>
+                    <li><a onclick="openModal('mentions')">Mentions Légales</a></li>
+                    <li><a onclick="openModal('cgv')">CGV</a></li>
+                    <li><a onclick="openModal('confidentialite')">Confidentialité</a></li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="footer-bottom">
+            <p>&copy; 2026 AdNity. Tous droits réservés.</p>
+            <div class="footer-bottom-links">
+                <a onclick="openModal('mentions')">Mentions Légales</a>
+                <a onclick="openModal('cgv')">CGV</a>
+                <a onclick="openModal('confidentialite')">Confidentialité</a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- MODALS -->
+    <div id="modal-about" class="modal">
+        <div class="modal-content">
+            <button class="modal-close" onclick="closeModal('about')">×</button>
+            <h1>À Propos d'AdNity</h1>
+            <p style="font-size: 1.2rem;">Agence digitale créative basée à La Réunion, nous transformons les ambitions de nos clients en réussites digitales concrètes.</p>
+            
+            <div class="highlight">
+                <strong>WE BOOST IT !</strong><br>
+                Notre mission : propulser votre présence digitale vers de nouveaux sommets
+            </div>
+
+            <h2>Notre Expertise</h2>
+            <p>Avec plus de 50 projets réussis, nous maîtrisons l'ensemble de la chaîne digitale :</p>
+            <ul>
+                <li>Création Web Premium : Sites vitrine, e-commerce, applications optimisées</li>
+                <li>Personal Branding Stratégique : Identités de marque fortes</li>
+                <li>Production Audiovisuelle : Vidéos corporate de haute qualité</li>
+                <li>Photographie Professionnelle : Shooting produits, corporate</li>
+            </ul>
+
+            <h2>Nos Valeurs</h2>
+            <p><strong>Excellence</strong> - Viser l'excellence dans chaque projet<br>
+            <strong>Réactivité</strong> - Réponse sous 24h garantie<br>
+            <strong>Partenariat</strong> - Investis dans votre réussite<br>
+            <strong>Innovation</strong> - Veille technologique permanente</p>
+        </div>
+    </div>
+
+    <div id="modal-mentions" class="modal">
+        <div class="modal-content">
+            <button class="modal-close" onclick="closeModal('mentions')">×</button>
+            <h1>Mentions Légales</h1>
+            
+            <h2>1. Informations Légales</h2>
+            <div class="highlight">
+                <strong>Dénomination :</strong> AdNity<br>
+                <strong>Forme juridique :</strong> SARL<br>
+                <strong>SIRET :</strong> 947 863 577<br>
+                <strong>Siège :</strong> Saint-Denis, La Réunion 974<br>
+                <strong>Email :</strong> <a href="mailto:contact@adnity.fr">contact@adnity.fr</a>
+            </div>
+
+            <h3>Hébergement</h3>
+            <p><strong>Hébergeur :</strong> Vercel Inc.<br>
+            440 N Barranca Ave #4133, Covina, CA 91723, États-Unis</p>
+
+            <h2>2. Propriété Intellectuelle</h2>
+            <p>L'ensemble du contenu est la propriété exclusive d'AdNity. Le logo et "We Boost It" sont des marques déposées.</p>
+
+            <h2>3. Protection des Données</h2>
+            <p>Conformément au RGPD, vous disposez d'un droit d'accès, rectification et suppression. Contact : <a href="/cdn-cgi/l/email-protection#0764686973666473476663696e737e296175"><span class="__cf_email__" data-cfemail="02616d6c766361764263666c6b767b2c6470">[email&#160;protected]</span></a></p>
+
+            <h2>4. Droit Applicable</h2>
+            <p>Droit français. Tribunaux de Saint-Denis, La Réunion.</p>
+        </div>
+    </div>
+
+    <div id="modal-cgv" class="modal">
+        <div class="modal-content">
+            <button class="modal-close" onclick="closeModal('cgv')">×</button>
+            <h1>Conditions Générales de Vente</h1>
+            
+            <div class="highlight">
+                <strong>Préambule :</strong> Les présentes CGV régissent les relations entre AdNity et ses clients.
+            </div>
+
+            <h2>Article 1 - Champ d'Application</h2>
+            <p>Les présentes CGV s'appliquent à l'ensemble des prestations AdNity.</p>
+
+            <h2>Article 2 - Prestations</h2>
+            <p>AdNity propose : création web, branding, production vidéo et photo.</p>
+
+            <h2>Article 3 - Devis et Commande</h2>
+            <p>Devis gratuit sous 24-48h, valable 30 jours. Commande définitive après signature et acompte (30-50%).</p>
+
+            <h2>Article 4 - Prix et Paiement</h2>
+            <p>Prix en euros HT. Moyens : virement, chèque, carte bancaire. Retard : pénalités au taux légal × 3 + indemnité 40€.</p>
+
+            <h2>Article 5 - Propriété Intellectuelle</h2>
+            <p>Droits conservés jusqu'au paiement intégral. Licence d'utilisation ensuite concédée.</p>
+        </div>
+    </div>
+
+    <div id="modal-confidentialite" class="modal">
+        <div class="modal-content">
+            <button class="modal-close" onclick="closeModal('confidentialite')">×</button>
+            <h1>Politique de Confidentialité</h1>
+            
+            <div class="highlight">
+                <strong>AdNity</strong> protège vos données conformément au RGPD.
+            </div>
+
+            <h2>1. Responsable</h2>
+            <p><strong>AdNity</strong> - Saint-Denis, La Réunion<br>
+            Email : <a href="/cdn-cgi/l/email-protection#c2a1adacb6a3a1b682a3a6acabb6bbeca4b0"><span class="__cf_email__" data-cfemail="0b6864657f6a687f4b6a6f65627f72256d79">[email&#160;protected]</span></a></p>
+
+            <h2>2. Données Collectées</h2>
+            <p><strong>Formulaire :</strong> Nom, email, entreprise, message<br>
+            <strong>Navigation :</strong> IP, navigateur, pages visitées</p>
+
+            <h2>3. Finalités</h2>
+            <ul>
+                <li>Traitement des demandes de devis</li>
+                <li>Communication commerciale</li>
+                <li>Amélioration du site</li>
+            </ul>
+
+            <h2>4. Durée de Conservation</h2>
+            <ul>
+                <li>Demandes de devis : 3 ans</li>
+                <li>Clients actifs : Durée contractuelle + 5 ans</li>
+                <li>Navigation : 13 mois max</li>
+            </ul>
+
+            <h2>5. Vos Droits</h2>
+            <p>Droits d'accès, rectification, effacement, limitation, portabilité et opposition.</p>
+            
+            <div class="highlight">
+                <strong>Exercer vos droits :</strong><br>
+                Email : <a href="/cdn-cgi/l/email-protection#91f2feffe5f0f2e5d1f0f5fff8e5e8bff7e3"><span class="__cf_email__" data-cfemail="7615191802171502361712181f020f581004">[email&#160;protected]</span></a><br>
+                Délai de réponse : 1 mois max
+            </div>
+
+            <h3>Plainte CNIL</h3>
+            <p>3 Place de Fontenoy, 75334 PARIS CEDEX 07</p>
+
+            <h2>6. Sécurité</h2>
+            <ul>
+                <li>Chiffrement HTTPS</li>
+                <li>Hébergement sécurisé Vercel</li>
+                <li>Accès limité personnel habilité</li>
+            </ul>
+        </div>
+    </div>
+
+    <script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script>
+        function openModal(type) {
+            const modal = document.getElementById(`modal-${type}`);
+            if (modal) {
+                modal.classList.add('active');
+                document.body.style.overflow = 'hidden';
+            }
+        }
+
+        function closeModal(type) {
+            const modal = document.getElementById(`modal-${type}`);
+            if (modal) {
+                modal.classList.remove('active');
+                document.body.style.overflow = 'auto';
+            }
+        }
+
+        document.quer
